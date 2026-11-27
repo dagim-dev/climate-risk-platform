@@ -149,9 +149,9 @@ export default function PrivacyPage() {
           <Section id="who-we-are" title="1. Who We Are">
             <p>
               ClimateRisk is a free, address-level climate-risk tool for U.S.
-              properties. It is built and operated by Dagim Mekonnen, an independent
-              developer based in the United States, who is responsible for the
-              personal information described in this policy. You can reach him at{" "}
+              properties. It is built and operated by Dagim Weldu, an independent
+              developer based in Canada, who is responsible for the
+              personal information described in this policy. You can reach me at{" "}
               <EmailLink />.
             </p>
           </Section>
@@ -550,7 +550,7 @@ export default function PrivacyPage() {
               For questions about this policy or to make a privacy request, contact:
             </p>
             <p>
-              Dagim Mekonnen, ClimateRisk
+              Dagim Weldu, ClimateRisk
               <br />
               Email: <EmailLink />
             </p>

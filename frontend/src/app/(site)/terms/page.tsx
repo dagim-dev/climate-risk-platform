@@ -16,7 +16,7 @@ export default function TermsPage() {
               These Terms of Service govern your use of Climate Risk Analyzer
               (&quot;ClimateRisk,&quot; &quot;the service,&quot; &quot;we,&quot; &quot;our,&quot; or &quot;us&quot;). By using the
               service, you agree to these terms. The service is operated by Dagim
-              Mekonnen, an independent developer based in the United States. How we
+              Weldu, an independent developer based in Canada. How we
               handle personal information is described in our{" "}
               <Link
                 href="/privacy"

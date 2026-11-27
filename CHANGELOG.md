@@ -17,6 +17,11 @@
 - README rewritten around the live app (data-honesty rules, architecture,
   endpoint list, known limits); `docs/production-deployment.md` marked live
 
+### Fixed
+
+- The privacy policy and terms now give the operator's correct name (Dagim
+  Weldu) and location (Canada)
+
 ## [2.2.0] - 2026-11-09
 
 ### Added
