@@ -7,6 +7,35 @@ Format: `- [ ] Short title` followed by indented notes (why, where, decision).
 
 ## Open
 
+- [ ] **DO FIRST:** Move the database from Supabase to Neon
+  - Priority: the one important item. Finish it before starting anything else
+    in this list.
+  - Why: Supabase pauses free projects after a week without activity and they
+    have to be unpaused by hand (paused 2026-11-23 and again 2026-12-18), which
+    takes the database away from the live site. Neon sleeps when idle but wakes
+    up by itself on the next query.
+  - Where: `DATABASE_URL` on Cloud Run and in local `.env`,
+    `backend/app/core/database.py`, `backend/app/core/database_url.py`,
+    `infrastructure/production.env.example`, `scripts/provision-database.sh`,
+    `docs/production-deployment.md`, `README.md`, and the privacy page, which
+    names Supabase as a provider (`frontend/src/app/(site)/privacy/page.tsx`).
+  - Notes (checked 2026-12-24): the app uses Supabase only as plain Postgres 17
+    (no Supabase Auth, Storage, Realtime or edge functions), so this is a data
+    copy plus a new connection string. The database is about 11 MB.
+    1. Create a separate Neon project, `climate-risk`, on Postgres 17 or newer.
+    2. Copy the `public` schema and data with `pg_dump` / `pg_restore`,
+       including `alembic_version`. Compare row counts on both sides.
+    3. Neon's connection string ends in `sslmode=require`, which asyncpg does
+       not accept (it wants `ssl=require`), while Alembic's psycopg2 needs
+       `sslmode`. `sync_database_url` only swaps the driver, so handle both.
+    4. Keep the asyncpg statement-cache settings in `database.py` if using
+       Neon's pooled connection string.
+    5. Switch `DATABASE_URL` on Cloud Run, then test sign-in, an analysis,
+       saved properties and a PDF download on the live site.
+    6. Update the docs and privacy page. Keep the Supabase project until the
+       live site has run on Neon without problems, then delete it.
+  - Decision: TBD (Neon region; pooled or direct connection string).
+
 - [ ] Real 2050 heat outlook
   - Why: the old outlook chart was a straight-line extension of past hot days
     and was removed. Replace it with real climate-model projections, shown as
