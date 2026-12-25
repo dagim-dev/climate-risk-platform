@@ -5,6 +5,25 @@ Move a task between sections by cutting and pasting it. New tasks take the next 
 
 ## Backlog
 
+### T-011: Move the database from Supabase to Neon
+
+**Do this first.** It's the one important task: finish it before starting anything else in this list.
+
+Supabase pauses free projects after a week without activity and they have to be unpaused by hand (paused 2026-11-23 and again 2026-12-18), which takes the database away from the live site. Neon sleeps when idle but wakes up by itself on the next query.
+
+The app uses Supabase only as plain Postgres 17 (no Supabase Auth, Storage, Realtime or edge functions), so this is a data copy plus a new connection string. The database is about 11 MB (checked 2026-12-24).
+
+1. Create a separate Neon project, `climate-risk`, on Postgres 17 or newer.
+2. Copy the `public` schema and data with `pg_dump` / `pg_restore`, including `alembic_version`. Compare row counts on both sides.
+3. Neon's connection string ends in `sslmode=require`, which asyncpg does not accept (it wants `ssl=require`), while Alembic's psycopg2 needs `sslmode`. `sync_database_url` only swaps the driver, so handle both.
+4. Keep the asyncpg statement-cache settings in `database.py` if using Neon's pooled connection string.
+5. Switch `DATABASE_URL` on Cloud Run, then test sign-in, an analysis, saved properties and a PDF download on the live site.
+6. Update the docs and privacy page. Keep the Supabase project until the live site has run on Neon without problems, then delete it.
+
+This touches `DATABASE_URL` on Cloud Run and in local `.env`, `backend/app/core/database.py`, `backend/app/core/database_url.py`, `infrastructure/production.env.example`, `scripts/provision-database.sh`, `docs/production-deployment.md`, `README.md`, and the privacy page, which names Supabase as a provider (`frontend/src/app/(site)/privacy/page.tsx`).
+
+Decision to make when building: the Neon region, and a pooled or direct connection string.
+
 ### T-002: Review stale-cache age limits per climate source
 
 The cached copy of a climate source is only used when the live fetch fails, and every successful request overwrites it. So the limit is how old a copy we will still show (marked stale) when the provider is down. It's set by `STALE_TTL` in `backend/app/services/climate/source_cache.py`.
